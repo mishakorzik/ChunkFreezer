@@ -5,7 +5,8 @@
 # any code. Rewrite any line in any language, in any order; this file is re-read on every
 # /chunk reload.
 #
-# - & color codes work everywhere (e.g. &c = red, &l = bold, &6&l = bold gold).
+# - & color codes work everywhere (e.g. &c = red, &l = bold, &6&l = bold gold), and so do hex
+#   colors, written either as &#ff8800 or as &x&f&f&8&8&0&0.
 # - Only the %placeholder% names listed in the comment above each message are replaced with real
 #   values; everything else is shown exactly as written.
 # - A key that's deleted or left out falls back to its English default below rather than showing
@@ -24,10 +25,6 @@ commands:
 
   # Shown for any /chunk subcommand when the sender lacks chunkfreezer.admin.
   no-permission: "&cYou do not have permission to use this command."
-
-  # Shown when a /chunk subcommand is used in the short window between the plugin starting up
-  # and its internals being wired up (or while it is reloading).
-  not-ready: "&cChunkFreezer isn't fully loaded yet, try again in a moment."
 
   list:
     empty: "&aNo frozen chunks."
@@ -59,8 +56,6 @@ commands:
     failed: "&cCould not load that chunk."
 
   despawn:
-    not-ready: "&cChunkFreezer isn't fully loaded yet, try again in a moment."
-
     usage: "&cUsage: /chunk despawn <world> <x> <z>"
 
     # %world%

@@ -4,38 +4,105 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.heonezen</groupId>
   <artifactId>chunkfreezer</artifactId>
-  <version>1.0.4</version>
+  <version>1.0.5</version>
   <name>ChunkFreezer</name>
+
   <properties>
+    <!-- Bytecode level of the plugin. Java 21 runs on every supported server (1.21.x needs 21,
+         26.x needs 25), so one jar covers both. -->
     <java.version>21</java.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- The API the plugin is compiled against: the OLDEST supported version, so nothing newer
+         than it can slip in by accident. Newer versions are checked with the profiles below. -->
+    <server.api.groupId>dev.folia</server.api.groupId>
+    <server.api.artifactId>folia-api</server.api.artifactId>
+    <server.api.version>1.21.8-R0.1-SNAPSHOT</server.api.version>
+    <junit.version>5.10.2</junit.version>
   </properties>
+
   <repositories>
     <repository>
       <id>papermc</id>
       <url>https://repo.papermc.io/repository/maven-public/</url>
     </repository>
   </repositories>
+
   <dependencies>
     <dependency>
-      <groupId>dev.folia</groupId>
-      <artifactId>folia-api</artifactId>
-      <version>1.21.8-R0.1-SNAPSHOT</version>
+      <groupId>${server.api.groupId}</groupId>
+      <artifactId>${server.api.artifactId}</artifactId>
+      <version>${server.api.version}</version>
       <scope>provided</scope>
     </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
+
   <build>
+    <resources>
+      <!-- plugin.yml takes its version from this pom, so the two can never drift apart. -->
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>plugin.yml</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>false</filtering>
+        <excludes>
+          <exclude>plugin.yml</exclude>
+        </excludes>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
         <configuration>
-          <source>${java.version}</source>
-          <target>${java.version}</target>
+          <release>${java.version}</release>
           <encoding>${project.build.sourceEncoding}</encoding>
+          <showWarnings>true</showWarnings>
+          <showDeprecation>true</showDeprecation>
+          <compilerArgs>
+            <arg>-Xlint:all,-processing,-serial</arg>
+          </compilerArgs>
         </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!-- Compile and run the tests against newer server APIs (needs JDK 25, like the servers):
+           mvn -P paper-26.4 clean verify
+           mvn -P folia-26.3 clean verify
+         The jar to ship is still the one from a plain "mvn clean package". -->
+    <profile>
+      <id>paper-26.4</id>
+      <properties>
+        <server.api.groupId>io.papermc.paper</server.api.groupId>
+        <server.api.artifactId>paper-api</server.api.artifactId>
+        <server.api.version>26.4.build.64-alpha</server.api.version>
+      </properties>
+    </profile>
+    <profile>
+      <id>folia-26.3</id>
+      <properties>
+        <server.api.groupId>dev.folia</server.api.groupId>
+        <server.api.artifactId>folia-api</server.api.artifactId>
+        <server.api.version>26.3.build.30-stable</server.api.version>
+      </properties>
+    </profile>
+  </profiles>
 </project>

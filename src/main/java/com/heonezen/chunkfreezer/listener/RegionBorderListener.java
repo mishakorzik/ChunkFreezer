@@ -50,6 +50,7 @@ public final class RegionBorderListener implements Listener {
 
     private static final Particle.DustOptions SECTION_DUST = new Particle.DustOptions(Color.fromRGB(60, 140, 255), 0.85f);
     private static final Particle.DustOptions EDGE_DUST    = new Particle.DustOptions(Color.fromRGB(255, 165, 40), 0.85f);
+    private static final AtomicBoolean NOT_FOLIA_LOGGED = new AtomicBoolean(false);
 
     private final Plugin plugin;
     private final Settings settings;
@@ -75,7 +76,10 @@ public final class RegionBorderListener implements Listener {
 
     public void startTasks() {
         if (settings.regionBorderParticlesEnabled && !folia) {
-            plugin.getLogger().info("region-border-particles: not a Folia server, nothing to show (regions only exist on Folia).");
+            // Once per server start, not on every /chunk reload.
+            if (NOT_FOLIA_LOGGED.compareAndSet(false, true)) {
+                plugin.getLogger().info("region-border-particles: not a Folia server, nothing to show (regions only exist on Folia).");
+            }
             return;
         }
         if (!enabled()) return;

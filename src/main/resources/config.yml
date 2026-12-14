@@ -273,8 +273,9 @@ barrier:
 # into a frozen chunk is always blocked regardless of what's here - this
 # just adds extra coverage on top. Read exactly as written below, no hidden
 # fallback: trim an entry (or empty a list) and that protection is off,
-# nothing fills back in silently. A typo is ignored silently too, so a
-# mistake here can leave a quiet gap - if unsure, leave this section as is.
+# nothing fills back in silently. A name the server doesn't know (a typo) is
+# skipped with a warning in the console, so check the log after editing - if
+# unsure, leave this section as is.
 advanced:
 
   # Items that create an entity when used (armor stands, item frames,

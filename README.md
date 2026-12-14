@@ -1,11 +1,23 @@
 # ChunkFreezer
 Minecraft plugin that protects against crash machines.
 
+## Supported servers
+Paper and Folia (and their forks), Minecraft **1.21.8 - 1.21.11** and **26.x** (tested against the
+Paper 26.4 and Folia 26.3 APIs). One jar covers all of them.
+
 ## Compile
 ```bash
 git clone https://github.com/mishakorzik/ChunkFreezer
 cd ChunkFreezer
 mvn clean package
+```
+Needs JDK 21 or newer. The jar in `target/` is the one to put on the server.
+
+To check the code against newer server APIs (compiles and runs all tests against them; needs
+JDK 25, like 26.x servers themselves):
+```bash
+mvn -P paper-26.4 clean verify
+mvn -P folia-26.3 clean verify
 ```
 
 ## API
@@ -22,14 +34,14 @@ it isn't bundled into your own jar - ChunkFreezer will already be on the server 
 <dependency>
     <groupId>com.heonezen</groupId>
     <artifactId>chunkfreezer</artifactId>
-    <version>1.0.4</version>
+    <version>1.0.5</version>
     <scope>provided</scope>
 </dependency>
 ```
 
 **Gradle:**
 ```groovy
-compileOnly 'com.heonezen:chunkfreezer:1.0.4'
+compileOnly 'com.heonezen:chunkfreezer:1.0.5'
 ```
 
 Then add it to your own `plugin.yml` so it loads first:
